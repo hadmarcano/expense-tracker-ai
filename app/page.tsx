@@ -9,8 +9,8 @@ import ExpenseList from '@/app/components/ExpenseList';
 import SummaryCards from '@/app/components/SummaryCards';
 import Charts from '@/app/components/Charts';
 import Filters from '@/app/components/Filters';
-import ExportButton from '@/app/components/ExportButton';
-import { Wallet, Menu, X } from 'lucide-react';
+import AdvancedExportModal from '@/app/components/AdvancedExportModal';
+import { Wallet, Menu, X, Download } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function Home() {
@@ -23,6 +23,7 @@ export default function Home() {
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [exportModalOpen, setExportModalOpen] = useState(false);
 
   useEffect(() => {
     const loadedExpenses = getExpenses();
@@ -129,7 +130,16 @@ export default function Home() {
           </button>
 
           {expenses.length > 0 && (
-            <ExportButton expenses={expenses} />
+            <button
+              onClick={() => {
+                setExportModalOpen(true);
+                setSidebarOpen(false);
+              }}
+              className="w-full flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white rounded-lg px-4 py-3 font-medium transition-colors"
+            >
+              <Download size={18} />
+              Advanced Export
+            </button>
           )}
 
           {expenses.length > 0 && (
@@ -264,6 +274,13 @@ export default function Home() {
           />
         )
       )}
+
+      {/* Advanced Export Modal */}
+      <AdvancedExportModal
+        expenses={expenses}
+        isOpen={exportModalOpen}
+        onClose={() => setExportModalOpen(false)}
+      />
     </div>
   );
 }
