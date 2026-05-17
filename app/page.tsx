@@ -9,8 +9,8 @@ import ExpenseList from '@/app/components/ExpenseList';
 import SummaryCards from '@/app/components/SummaryCards';
 import Charts from '@/app/components/Charts';
 import Filters from '@/app/components/Filters';
-import ExportButton from '@/app/components/ExportButton';
-import { Wallet, Menu, X } from 'lucide-react';
+import CloudExportHub from '@/app/components/CloudExportHub';
+import { Wallet, Menu, X, Cloud } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function Home() {
@@ -23,6 +23,7 @@ export default function Home() {
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [cloudExportOpen, setCloudExportOpen] = useState(false);
 
   useEffect(() => {
     const loadedExpenses = getExpenses();
@@ -129,7 +130,16 @@ export default function Home() {
           </button>
 
           {expenses.length > 0 && (
-            <ExportButton expenses={expenses} />
+            <button
+              onClick={() => {
+                setCloudExportOpen(true);
+                setSidebarOpen(false);
+              }}
+              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg px-4 py-3 font-medium transition-colors"
+            >
+              <Cloud size={18} />
+              Cloud Export Hub
+            </button>
           )}
 
           {expenses.length > 0 && (
@@ -264,6 +274,13 @@ export default function Home() {
           />
         )
       )}
+
+      {/* Cloud Export Hub */}
+      <CloudExportHub
+        expenses={expenses}
+        isOpen={cloudExportOpen}
+        onClose={() => setCloudExportOpen(false)}
+      />
     </div>
   );
 }
